@@ -4,11 +4,13 @@ Statyczna strona (HTML + CSS + trochę JS), bez frameworka i bez kroku build.
 Hosting: Cloudflare Workers (static assets) albo Cloudflare Pages. Wszystkie pliki strony są w `public/`.
 
 ```
+tools/build.py          generator: WSZYSTKIE teksty (NL/PL/EN) są tutaj
 public/
-  index.html            NL (domyślny)
-  en/index.html         EN
-  privacy/index.html    privacyverklaring (NL)
-  en/privacy/index.html privacy statement (EN)
+  index.html            NL (domyślny)      ← generowane
+  pl/index.html         PL                  ← generowane
+  en/index.html         EN                  ← generowane
+  */privacy/index.html  privacy NL/PL/EN    ← generowane
+  fonts/                Bricolage Grotesque, Public Sans, IBM Plex Mono (OFL, hostowane lokalnie)
   404.html
   styles.css, main.js, favicon.svg, og-image.png
   robots.txt, sitemap.xml
@@ -33,6 +35,27 @@ grep -rl '\[WEB3FORMS_KEY\]' public | xargs sed -i 's/\[WEB3FORMS_KEY\]/TWOJ-KLU
 ```
 
 Klucz Web3Forms jest publiczny z założenia (widać go w HTML), więc może stać w repo. Hasła i dane logowania nie trafiają do repo.
+
+## Zmiana tekstów
+
+Teksty i ceny zmieniasz w `tools/build.py` (słownik `T`), potem:
+
+```sh
+python3 tools/build.py
+```
+
+Skrypt nadpisuje HTML w `public/` (strony główne, privacy, sitemap). Wynik commitujesz; Cloudflare nie robi żadnego buildu.
+
+## Wygląd: paleta „Sygnał”
+
+| Token | Kolor | Użycie |
+|---|---|---|
+| `--ink` | `#13233b` granat | tekst, logo, ramki |
+| `--paper` | `#f5f0e6` papier | tło |
+| `--signal` | `#e2571e` pomarańcz sygnałowy | akcent, przyciski |
+| `--ok` | `#2f6b4f` zieleń | dobre wartości pomiaru |
+
+Fonty: Bricolage Grotesque (nagłówki), Public Sans (tekst), IBM Plex Mono (liczby, etykiety).
 
 ## Lokalny podgląd
 

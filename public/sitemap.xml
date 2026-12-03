@@ -2,10 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://kornel-it.nl/</loc>
     <xhtml:link rel="alternate" hreflang="nl" href="https://kornel-it.nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kornel-it.nl/pl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kornel-it.nl/en/"/></url>
+  <url><loc>https://kornel-it.nl/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://kornel-it.nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kornel-it.nl/pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kornel-it.nl/en/"/></url>
   <url><loc>https://kornel-it.nl/en/</loc>
     <xhtml:link rel="alternate" hreflang="nl" href="https://kornel-it.nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kornel-it.nl/pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kornel-it.nl/en/"/></url>
-  <url><loc>https://kornel-it.nl/privacy/</loc></url>
-  <url><loc>https://kornel-it.nl/en/privacy/</loc></url>
+  <url><loc>https://kornel-it.nl/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://kornel-it.nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kornel-it.nl/pl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kornel-it.nl/en/privacy/"/></url>
+  <url><loc>https://kornel-it.nl/pl/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://kornel-it.nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kornel-it.nl/pl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kornel-it.nl/en/privacy/"/></url>
+  <url><loc>https://kornel-it.nl/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://kornel-it.nl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kornel-it.nl/pl/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kornel-it.nl/en/privacy/"/></url>
 </urlset>
