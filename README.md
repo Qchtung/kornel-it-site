@@ -17,11 +17,7 @@ wrangler.jsonc          konfiguracja Workers (assets.directory = ./public)
 
 ## Placeholdery do podmiany
 
-| Placeholder | Co wstawić | Gdzie |
-|---|---|---|
-| `[WEB3FORMS_KEY]` | access key z web3forms.com (zarejestrowany na info@kornel-it.nl) | `index.html`, `en/index.html` |
-
-Uzupełnione: domena `kornel-it.nl`, e-mail `info@kornel-it.nl` (Cloudflare Email Routing), ceny z biznesplanu, reakcja 24 h, dostępność 07:30–19:00.
+Brak placeholderów. Uzupełnione: klucz Web3Forms, domena `kornel-it.nl`, e-mail `info@kornel-it.nl` (Cloudflare Email Routing), ceny z biznesplanu, reakcja 24 h, dostępność 07:30–19:00.
 KvK celowo nie jest jeszcze pokazany. Po rejestracji dodaj go w stopkach (`index.html`, `en/index.html`, privacy) i w treści privacy.
 
 Szybkie sprawdzenie, co jeszcze zostało:
