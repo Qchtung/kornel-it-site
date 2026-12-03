@@ -19,16 +19,10 @@ wrangler.jsonc          konfiguracja Workers (assets.directory = ./public)
 
 | Placeholder | Co wstawić | Gdzie |
 |---|---|---|
-| `[DOMEIN]` | domena bez `https://`, np. `kornel-it.nl` | wszystkie HTML, `robots.txt`, `sitemap.xml` |
-| `[EMAIL]` | firmowy adres e-mail | HTML (mailto, JSON-LD, komunikat błędu formularza), privacy |
-| `[WEB3FORMS_KEY]` | access key z web3forms.com (wysyłany na `[EMAIL]`) | `index.html`, `en/index.html` |
-| `[KVK-NUMMER]` | numer KvK | stopki, privacy |
-| `[PRIJS]` | ceny z biznesplanu | karty usług i FAQ (NL + EN) |
-| `[REACTIETIJD]` | np. `1 werkdag` / `1 working day` | sekcja „Werkwijze”/„How it works” |
-| `[BESCHIKBAARHEID]` | np. `doordeweekse avonden en zaterdag` | FAQ |
-| `[DATUM]` | data aktualizacji privacy | privacy (NL + EN) |
-| `[BEWAARTERMIJN]` | np. `12 maanden` / `12 months` | privacy (NL + EN) |
-| `[MAILPROVIDER]` | dostawca poczty | privacy (NL + EN) |
+| `[WEB3FORMS_KEY]` | access key z web3forms.com (zarejestrowany na info@kornel-it.nl) | `index.html`, `en/index.html` |
+
+Uzupełnione: domena `kornel-it.nl`, e-mail `info@kornel-it.nl` (Cloudflare Email Routing), ceny z biznesplanu, reakcja 24 h, dostępność 07:30–19:00.
+KvK celowo nie jest jeszcze pokazany. Po rejestracji dodaj go w stopkach (`index.html`, `en/index.html`, privacy) i w treści privacy.
 
 Szybkie sprawdzenie, co jeszcze zostało:
 
@@ -36,10 +30,10 @@ Szybkie sprawdzenie, co jeszcze zostało:
 grep -rnoE '\[[A-Z0-9_-]+\]' public | sort | uniq -c
 ```
 
-Zamiana np. domeny we wszystkich plikach:
+Wstawienie klucza we wszystkich plikach:
 
 ```sh
-grep -rl '\[DOMEIN\]' public | xargs sed -i 's/\[DOMEIN\]/kornel-it.nl/g'
+grep -rl '\[WEB3FORMS_KEY\]' public | xargs sed -i 's/\[WEB3FORMS_KEY\]/TWOJ-KLUCZ/g'
 ```
 
 Klucz Web3Forms jest publiczny z założenia (widać go w HTML), więc może stać w repo. Hasła i dane logowania nie trafiają do repo.

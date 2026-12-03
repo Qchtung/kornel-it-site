@@ -109,3 +109,4 @@ textarea{min-height:140px;resize:vertical}
 /* legal pages */
 .legal{max-width:46rem}
 .legal h2{font-size:1.3rem;margin-top:2rem}
+.price small{font-weight:400;color:var(--muted)}
