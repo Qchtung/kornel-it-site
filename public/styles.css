@@ -107,10 +107,17 @@ section{padding:5rem 0;border-bottom:1.5px solid var(--ink)}
 
 /* services as price list */
 .services{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.services li{display:grid;gap:.4rem 2rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
-@media (min-width:880px){.services li{grid-template-columns:200px 1fr 260px;align-items:baseline}}
+.services>li{display:grid;gap:.4rem 2rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+@media (min-width:880px){.services>li{grid-template-columns:200px 1fr 260px;align-items:baseline}}
 .services .no{font-family:var(--mono);font-size:.82rem;color:var(--signal-ink)}
-.services h3{margin:0 0 .3rem}
+.services h4{margin:0 0 .35rem;font-family:var(--head);font-size:1.2rem}
+.services .who{margin:0 0 .4rem;color:var(--ink)}
+.services .incl{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink-soft)}
+.services .incl li{display:list-item;padding:.1rem 0;border:0}
+.svc-group{margin-top:2.6rem}
+.svc-group:first-child{margin-top:0}
+.svc-group h3{margin:0 0 .3rem}
+.svc-lead{margin:0 0 1rem;color:var(--ink-soft);max-width:60ch}
 .services p{margin:0;color:var(--ink-soft)}
 .services .price{font-family:var(--head);font-size:1.35rem;font-weight:700;line-height:1.2}
 .services .price small{display:block;font:400 .85rem/1.4 var(--body);color:var(--ink-soft);margin-top:.2rem}
