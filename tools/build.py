@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "public"
 DOMAIN = "https://kornel-it.nl"
 EMAIL = "info@kornel-it.nl"
+CF_BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+             'data-cf-beacon=\'{"token": "52cd53fa31404fc1b63d5b7cc40a44e7"}\'></script><!-- End Cloudflare Web Analytics -->')
 W3F_KEY = "4beb99a4-10bb-4140-b94e-6f752f48d4cf"
 LANGS = ["nl", "pl", "en"]
 PATH = {"nl": "/", "pl": "/pl/", "en": "/en/"}
@@ -355,6 +357,7 @@ def page(l):
 </section>
 </main>
 {footer(l, t)}<script src="/main.js" defer></script>
+{CF_BEACON}
 </body>
 </html>
 """
@@ -384,7 +387,7 @@ PRIVACY = {
 <p>Ik verkoop je gegevens nooit. Ik gebruik wel deze dienstverleners:</p>
 <ul><li><strong>Web3Forms</strong>: verstuurt het contactformulier naar mijn mailbox.</li><li><strong>Cloudflare</strong>: host deze website en stuurt e-mail door naar mijn mailbox.</li></ul>
 <h2>Cookies en statistieken</h2>
-<p>Deze website gebruikt geen cookies en geen analytics. Lettertypen worden vanaf deze website zelf geladen.</p>
+<p>Deze website gebruikt geen cookies. Voor anonieme bezoekersstatistieken gebruik ik Cloudflare Web Analytics: dat telt paginabezoeken zonder cookies en zonder je als persoon te volgen. Lettertypen worden vanaf deze website zelf geladen.</p>
 <h2>Jouw rechten</h2>
 <p>Je mag je gegevens inzien, laten corrigeren of laten verwijderen, en bezwaar maken tegen de verwerking. Stuur daarvoor een mail naar <a href="mailto:{e}">{e}</a>. Je kunt ook een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p>
 <p><a href="/">← Terug naar de homepage</a></p>"""),
@@ -401,7 +404,7 @@ PRIVACY = {
 <p>Nigdy nie sprzedaję Twoich danych. Korzystam z tych usługodawców:</p>
 <ul><li><strong>Web3Forms</strong>: przesyła formularz kontaktowy do mojej skrzynki.</li><li><strong>Cloudflare</strong>: hostuje stronę i przekazuje e-maile do mojej skrzynki.</li></ul>
 <h2>Cookies i statystyki</h2>
-<p>Ta strona nie używa cookies ani narzędzi analitycznych. Czcionki są ładowane z tej strony.</p>
+<p>Ta strona nie używa cookies. Do anonimowych statystyk odwiedzin używam Cloudflare Web Analytics: liczy wyświetlenia stron bez cookies i bez śledzenia Ciebie jako osoby. Czcionki są ładowane z tej strony.</p>
 <h2>Twoje prawa</h2>
 <p>Masz prawo wglądu do swoich danych, ich poprawienia lub usunięcia oraz sprzeciwu wobec przetwarzania. Napisz na <a href="mailto:{e}">{e}</a>. Możesz też złożyć skargę do holenderskiego urzędu ochrony danych (<a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>).</p>
 <p><a href="/pl/">← Wróć na stronę główną</a></p>"""),
@@ -418,7 +421,7 @@ PRIVACY = {
 <p>I never sell your data. I do use these service providers:</p>
 <ul><li><strong>Web3Forms</strong>: delivers the contact form to my mailbox.</li><li><strong>Cloudflare</strong>: hosts this website and forwards email to my mailbox.</li></ul>
 <h2>Cookies and analytics</h2>
-<p>This website uses no cookies and no analytics. Fonts are served from this website itself.</p>
+<p>This website uses no cookies. For anonymous visitor statistics I use Cloudflare Web Analytics, which counts page views without cookies and without tracking you as a person. Fonts are served from this website itself.</p>
 <h2>Your rights</h2>
 <p>You may access, correct or delete your data and object to its processing. Email <a href="mailto:{e}">{e}</a>. You can also file a complaint with the Dutch Data Protection Authority (<a href="https://autoriteitpersoonsgegevens.nl/en">Autoriteit Persoonsgegevens</a>).</p>
 <p><a href="/en/">← Back to the homepage</a></p>"""),
@@ -434,6 +437,7 @@ def privacy(l):
 {body.format(e=EMAIL)}
 </div></section></main>
 {footer(l, t)}<script src="/main.js" defer></script>
+{CF_BEACON}
 </body>
 </html>
 """
