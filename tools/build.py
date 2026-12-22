@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "public"
 DOMAIN = "https://kornel-it.nl"
 EMAIL = "info@kornel-it.nl"
+PHONE = "+31 6 87 74 09 36"
+PHONE_TEL = PHONE.replace(" ", "")
 CF_BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
              'data-cf-beacon=\'{"token": "52cd53fa31404fc1b63d5b7cc40a44e7"}\'></script><!-- End Cloudflare Web Analytics -->')
 W3F_KEY = "4beb99a4-10bb-4140-b94e-6f752f48d4cf"
@@ -61,7 +63,7 @@ T = {
        ("Wanneer kun je langskomen?","Ik ben elke dag bereikbaar van 07:30 tot 19:00. Laat in het formulier weten wanneer het jou uitkomt.")],
   s5_no="05 / Contact", s5_h="Vertel wat er speelt",
   s5_lead="Beschrijf kort je situatie. Je hoort binnen 24 uur van me.",
-  c_email="E-mail", c_hours="Bereikbaar", c_hours_v="Elke dag 07:30–19:00", c_area="Werkgebied", c_area_v="Tilburg en omgeving",
+  c_email="E-mail", c_phone="Telefoon", c_hours="Bereikbaar", c_hours_v="Elke dag 07:30–19:00", c_area="Werkgebied", c_area_v="Tilburg en omgeving",
   f_name="Naam", f_email="E-mail", f_type="Waar gaat het om?", f_msg="Bericht",
   f_types=["Wi-Fi Check","IT-check voor bedrijven","Wi-Fi thuis","Netwerk voor kantoor","Start voor je bedrijf","IT-abonnement","Iets anders"],
   f_ph="Bijv. op de bovenverdieping valt de Wi-Fi steeds weg…",
@@ -110,7 +112,7 @@ T = {
        ("Kiedy możesz przyjechać?","Jestem dostępny codziennie od 07:30 do 19:00. Napisz w formularzu, jaki termin Ci pasuje.")],
   s5_no="05 / Kontakt", s5_h="Napisz, co się dzieje",
   s5_lead="Opisz krótko sytuację. Odpowiem w ciągu 24 godzin.",
-  c_email="E-mail", c_hours="Dostępność", c_hours_v="Codziennie 07:30–19:00", c_area="Obszar", c_area_v="Tilburg i okolice",
+  c_email="E-mail", c_phone="Telefon", c_hours="Dostępność", c_hours_v="Codziennie 07:30–19:00", c_area="Obszar", c_area_v="Tilburg i okolice",
   f_name="Imię", f_email="E-mail", f_type="Czego dotyczy?", f_msg="Wiadomość",
   f_types=["Wi-Fi Check","IT-check dla firm","Wi-Fi w domu","Sieć dla firmy","Start firmy","Abonament IT","Coś innego"],
   f_ph="Np. na piętrze Wi-Fi ciągle się rozłącza…",
@@ -159,7 +161,7 @@ T = {
        ("When can you come by?","I'm available every day from 07:30 to 19:00. Let me know in the form what time suits you.")],
   s5_no="05 / Contact", s5_h="Tell me what's going on",
   s5_lead="Briefly describe your situation. You'll hear from me within 24 hours.",
-  c_email="Email", c_hours="Available", c_hours_v="Daily 07:30–19:00", c_area="Area", c_area_v="Tilburg and surroundings",
+  c_email="Email", c_phone="Phone", c_hours="Available", c_hours_v="Daily 07:30–19:00", c_area="Area", c_area_v="Tilburg and surroundings",
   f_name="Name", f_email="Email", f_type="What is it about?", f_msg="Message",
   f_types=["Wi-Fi Check","IT check for businesses","Home Wi-Fi","Office network","Business start-up","IT subscription","Something else"],
   f_ph="E.g. the Wi-Fi keeps dropping upstairs…",
@@ -241,7 +243,7 @@ def page(l):
 """
     if l == "nl":
         og += ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kornel IT",'
-               f'"url":"{DOMAIN}/","email":"{EMAIL}","image":"{DOMAIN}/og-image.png","openingHours":"Mo-Su 07:30-19:00",'
+               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","openingHours":"Mo-Su 07:30-19:00",'
                '"knowsLanguage":["nl","pl","en"],"areaServed":["Tilburg","Berkel-Enschot","Oisterwijk","Goirle","Waalwijk","Dongen"],'
                '"address":{"@type":"PostalAddress","addressLocality":"Berkel-Enschot","addressCountry":"NL"}}</script>\n')
     rows = []
@@ -333,6 +335,7 @@ def page(l):
       <div>
         <p class="lead">{t['s5_lead']}</p>
         <ul class="contact-list">
+          <li><span class="mono">{t['c_phone']}</span><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
           <li><span class="mono">{t['c_email']}</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><span class="mono">{t['c_hours']}</span><span>{t['c_hours_v']}</span></li>
           <li><span class="mono">{t['c_area']}</span><span>{t['c_area_v']}</span></li>
@@ -367,7 +370,7 @@ def footer(l, t):
     return f"""<footer class="site-footer">
   <div class="wrap">
     <p class="mono">© <span id="year">2026</span> Kornel IT · {t['c_hours_v']}</p>
-    <p><a href="{PRIV[l]}">{t['foot_priv']}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><a href="{PRIV[l]}">{t['foot_priv']}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
 </footer>
 """
