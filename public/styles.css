@@ -69,6 +69,14 @@ p{margin:0 0 1em}
   .nav ul a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}
 }
 
+@media (max-width:379px){
+  .site-header .wrap,.nav{gap:.5rem}
+  .logo{gap:.4rem;font-size:1.15rem}
+  .langs a,.langs span{padding:.3rem .35rem}
+  .menu-btn{padding:.4rem .5rem}
+  h1{font-size:2.3rem}
+}
+
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;font:600 1rem var(--body);text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
 .btn-primary{background:var(--signal);border-color:var(--signal);color:#fff;box-shadow:4px 4px 0 var(--ink)}
@@ -85,8 +93,9 @@ section{padding:5rem 0;border-bottom:1.5px solid var(--ink)}
 
 /* hero */
 .hero{padding:4rem 0 4.5rem}
-.hero .wrap{display:grid;gap:3rem;align-items:center}
-@media (min-width:960px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;align-items:center}
+@media (min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media (min-width:960px) and (max-width:1100px){.hero h1{font-size:4.2rem}}
 .hero .kicker{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--ink-soft);margin-bottom:1.5rem}
 .hero h1 em{font-style:normal;color:var(--signal-ink);white-space:nowrap}
 .hero .cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
@@ -104,6 +113,10 @@ section{padding:5rem 0;border-bottom:1.5px solid var(--ink)}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--ok)}
 .bar i.w{background:var(--signal)}
 .meter footer{padding:.6rem 1rem;border-top:1.5px solid var(--ink);color:var(--ink-soft)}
+@media (max-width:400px){
+  .meter th,.meter td{padding-left:.6rem;padding-right:.6rem}
+  .bar{min-width:44px}
+}
 
 /* services as price list */
 .services{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
@@ -174,5 +187,6 @@ textarea{min-height:140px;resize:vertical}
 
 /* legal */
 .legal{max-width:46rem}
+.legal h1{overflow-wrap:break-word;font-size:clamp(2rem,8vw,5rem)}
 .legal h2{font-size:1.5rem;margin-top:2.2rem}
 .legal section,.legal{border:0}
