@@ -13,6 +13,7 @@ EMAIL = "info@kornel-it.nl"
 PHONE = "+31 6 87 74 09 36"
 PHONE_TEL = PHONE.replace(" ", "")
 KVK = "42260234"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597581255246"
 CF_BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
              'data-cf-beacon=\'{"token": "52cd53fa31404fc1b63d5b7cc40a44e7"}\'></script><!-- End Cloudflare Web Analytics -->')
 W3F_KEY = "4beb99a4-10bb-4140-b94e-6f752f48d4cf"
@@ -247,7 +248,7 @@ def page(l):
 """
     if l == "nl":
         og += ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kornel IT",'
-               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","identifier":{{"@type":"PropertyValue","propertyID":"KvK","value":"{KVK}"}},"openingHours":"Mo-Su 07:30-19:00",'
+               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","identifier":{{"@type":"PropertyValue","propertyID":"KvK","value":"{KVK}"}},"openingHours":"Mo-Su 07:30-19:00","sameAs":["{FACEBOOK}"],'
                '"knowsLanguage":["nl","pl","en"],"areaServed":["Tilburg","Berkel-Enschot","Oisterwijk","Goirle","Waalwijk","Dongen"],'
                '"address":{"@type":"PostalAddress","addressLocality":"Berkel-Enschot","addressCountry":"NL"}}</script>\n')
     rows = []
@@ -341,6 +342,7 @@ def page(l):
         <ul class="contact-list">
           <li><span class="mono">{t['c_phone']}</span><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
           <li><span class="mono">{t['c_email']}</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li><span class="mono">Facebook</span><a href="{FACEBOOK}" rel="noopener">Kornel-IT</a></li>
           <li><span class="mono">KvK</span><span>{KVK}</span></li>
           <li><span class="mono">{t['c_hours']}</span><span>{t['c_hours_v']}</span></li>
           <li><span class="mono">{t['c_area']}</span><span>{t['c_area_v']}</span></li>
@@ -375,7 +377,7 @@ def footer(l, t):
     return f"""<footer class="site-footer">
   <div class="wrap">
     <p class="mono">© <span id="year">2026</span> Kornel IT · KvK {KVK} · {t['c_hours_v']}</p>
-    <p><a href="{PRIV[l]}">{t['foot_priv']}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><a href="{PRIV[l]}">{t['foot_priv']}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{FACEBOOK}" rel="noopener">Facebook</a></p>
   </div>
 </footer>
 """
