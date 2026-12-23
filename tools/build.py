@@ -12,6 +12,7 @@ DOMAIN = "https://kornel-it.nl"
 EMAIL = "info@kornel-it.nl"
 PHONE = "+31 6 87 74 09 36"
 PHONE_TEL = PHONE.replace(" ", "")
+KVK = "42260234"
 CF_BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
              'data-cf-beacon=\'{"token": "52cd53fa31404fc1b63d5b7cc40a44e7"}\'></script><!-- End Cloudflare Web Analytics -->')
 W3F_KEY = "4beb99a4-10bb-4140-b94e-6f752f48d4cf"
@@ -246,7 +247,7 @@ def page(l):
 """
     if l == "nl":
         og += ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kornel IT",'
-               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","openingHours":"Mo-Su 07:30-19:00",'
+               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","identifier":{{"@type":"PropertyValue","propertyID":"KvK","value":"{KVK}"}},"openingHours":"Mo-Su 07:30-19:00",'
                '"knowsLanguage":["nl","pl","en"],"areaServed":["Tilburg","Berkel-Enschot","Oisterwijk","Goirle","Waalwijk","Dongen"],'
                '"address":{"@type":"PostalAddress","addressLocality":"Berkel-Enschot","addressCountry":"NL"}}</script>\n')
     rows = []
@@ -340,6 +341,7 @@ def page(l):
         <ul class="contact-list">
           <li><span class="mono">{t['c_phone']}</span><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
           <li><span class="mono">{t['c_email']}</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li><span class="mono">KvK</span><span>{KVK}</span></li>
           <li><span class="mono">{t['c_hours']}</span><span>{t['c_hours_v']}</span></li>
           <li><span class="mono">{t['c_area']}</span><span>{t['c_area_v']}</span></li>
         </ul>
@@ -372,7 +374,7 @@ def page(l):
 def footer(l, t):
     return f"""<footer class="site-footer">
   <div class="wrap">
-    <p class="mono">© <span id="year">2026</span> Kornel IT · {t['c_hours_v']}</p>
+    <p class="mono">© <span id="year">2026</span> Kornel IT · KvK {KVK} · {t['c_hours_v']}</p>
     <p><a href="{PRIV[l]}">{t['foot_priv']}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
 </footer>
@@ -381,8 +383,8 @@ def footer(l, t):
 
 PRIVACY = {
 "nl": ("Privacyverklaring", "Hoe Kornel IT omgaat met je persoonsgegevens.", """
-<p class="mono">Laatst bijgewerkt: 3 december 2026</p>
-<p>Kornel IT, gevestigd in Berkel-Enschot, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze verklaring. Contact: <a href="mailto:{e}">{e}</a>.</p>
+<p class="mono">Laatst bijgewerkt: 23 december 2026</p>
+<p>Kornel IT, gevestigd in Berkel-Enschot en ingeschreven bij de KvK onder nummer {kvk}, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze verklaring. Contact: <a href="mailto:{e}">{e}</a>.</p>
 <h2>Welke gegevens</h2>
 <p>Als je het contactformulier invult of mailt, verwerk ik je naam, e-mailadres en de inhoud van je bericht. Voor een opdracht kunnen daar adresgegevens en factuurgegevens bij komen.</p>
 <h2>Waarom</h2>
@@ -398,8 +400,8 @@ PRIVACY = {
 <p>Je mag je gegevens inzien, laten corrigeren of laten verwijderen, en bezwaar maken tegen de verwerking. Stuur daarvoor een mail naar <a href="mailto:{e}">{e}</a>. Je kunt ook een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p>
 <p><a href="/">← Terug naar de homepage</a></p>"""),
 "pl": ("Polityka prywatności", "Jak Kornel IT przetwarza Twoje dane osobowe.", """
-<p class="mono">Ostatnia aktualizacja: 3 grudnia 2026</p>
-<p>Kornel IT z siedzibą w Berkel-Enschot (Holandia) odpowiada za przetwarzanie danych osobowych opisane w tej polityce. Kontakt: <a href="mailto:{e}">{e}</a>.</p>
+<p class="mono">Ostatnia aktualizacja: 23 grudnia 2026</p>
+<p>Kornel IT z siedzibą w Berkel-Enschot (Holandia), wpisany do rejestru KvK pod numerem {kvk}, odpowiada za przetwarzanie danych osobowych opisane w tej polityce. Kontakt: <a href="mailto:{e}">{e}</a>.</p>
 <h2>Jakie dane</h2>
 <p>Gdy wypełniasz formularz kontaktowy albo piszesz maila, przetwarzam Twoje imię, adres e-mail i treść wiadomości. Przy zleceniu dochodzą do tego dane adresowe i dane do faktury.</p>
 <h2>W jakim celu</h2>
@@ -415,8 +417,8 @@ PRIVACY = {
 <p>Masz prawo wglądu do swoich danych, ich poprawienia lub usunięcia oraz sprzeciwu wobec przetwarzania. Napisz na <a href="mailto:{e}">{e}</a>. Możesz też złożyć skargę do holenderskiego urzędu ochrony danych (<a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>).</p>
 <p><a href="/pl/">← Wróć na stronę główną</a></p>"""),
 "en": ("Privacy statement", "How Kornel IT handles your personal data.", """
-<p class="mono">Last updated: 3 December 2026</p>
-<p>Kornel IT, based in Berkel-Enschot, the Netherlands, is responsible for processing personal data as described in this statement. Contact: <a href="mailto:{e}">{e}</a>.</p>
+<p class="mono">Last updated: 23 December 2026</p>
+<p>Kornel IT, based in Berkel-Enschot, the Netherlands, and registered with the Dutch Chamber of Commerce (KvK) under number {kvk}, is responsible for processing personal data as described in this statement. Contact: <a href="mailto:{e}">{e}</a>.</p>
 <h2>What data</h2>
 <p>When you use the contact form or send an email, I process your name, email address and the content of your message. For an assignment this may include address and billing details.</p>
 <h2>Why</h2>
@@ -440,7 +442,7 @@ def privacy(l):
     return head(l, f"{h} – Kornel IT", d, PRIV[l], PRIV) + header(l, t, PATH[l], "", PRIV) + f"""
 <main id="main"><section style="border:0"><div class="wrap legal">
 <h1>{h}</h1>
-{body.format(e=EMAIL)}
+{body.format(e=EMAIL, kvk=KVK)}
 </div></section></main>
 {footer(l, t)}<script src="/main.js" defer></script>
 {CF_BEACON}

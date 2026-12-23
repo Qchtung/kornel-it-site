@@ -20,7 +20,7 @@ wrangler.jsonc          konfiguracja Workers (assets.directory = ./public)
 ## Placeholdery do podmiany
 
 Brak placeholderów. Uzupełnione: klucz Web3Forms, domena `kornel-it.nl`, e-mail `info@kornel-it.nl` (Cloudflare Email Routing), telefon `+31 6 87 74 09 36`, ceny z biznesplanu, reakcja 24 h, dostępność 07:30–19:00.
-KvK celowo nie jest jeszcze pokazany. Po rejestracji dodaj go w stopkach (`index.html`, `en/index.html`, privacy) i w treści privacy.
+Numer KvK (stała `KVK` w `tools/build.py`) jest w kontakcie, stopkach, treści privacy i danych strukturalnych. Numer btw jeszcze nie jest podany: dodaj go, gdy przyjdzie z Belastingdienst.
 
 Szybkie sprawdzenie, co jeszcze zostało:
 
