@@ -211,7 +211,7 @@ def head(l, title, desc, path, paths, extra=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#10282D">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 {extra}</head>
 <body>
 """
@@ -229,6 +229,11 @@ def header(l, t, home, nav_html, paths):
   </div>
 </header>
 """
+
+
+def sig(v):
+    """Klasa koloru w tabeli Wi-Fi Check według siły sygnału w dBm."""
+    return "sig-top" if v >= -55 else "sig-ok" if v >= -67 else "sig-weak" if v >= -80 else "sig-bad"
 
 
 def page(l):
@@ -253,9 +258,9 @@ def page(l):
     rows = []
     for room, (b, af) in zip(t["rooms"], METER):
         pct = lambda v: max(4, min(100, round((v + 95) / 60 * 100)))
-        rows.append(f'<tr><td>{room}</td><td class="v bad">{b}</td><td class="v good">{af}</td>'
-                    f'<td aria-hidden="true"><span class="bar"><i class="w" style="width:{pct(b)}%"></i></span>'
-                    f'<span class="bar" style="margin-top:3px"><i style="width:{pct(af)}%"></i></span></td></tr>')
+        rows.append(f'<tr><td>{room}</td><td class="v {sig(b)}"><b>{b}</b></td><td class="v {sig(af)}"><b>{af}</b></td>'
+                    f'<td aria-hidden="true"><span class="bar"><i class="w {sig(b)}" style="width:{pct(b)}%"></i></span>'
+                    f'<span class="bar" style="margin-top:3px"><i class="{sig(af)}" style="width:{pct(af)}%"></i></span></td></tr>')
     c = t["meter_cols"]
     meter = f"""<figure class="meter" aria-label="{t['meter_title']} – {t['meter_tag']}" style="margin:0">
       <header><span class="mono">{t['meter_title'].upper()}</span><span class="mono">{t['meter_tag']}</span></header>
