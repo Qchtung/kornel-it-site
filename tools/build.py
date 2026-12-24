@@ -22,10 +22,7 @@ PATH = {"nl": "/", "pl": "/pl/", "en": "/en/"}
 PRIV = {"nl": "/privacy/", "pl": "/pl/privacy/", "en": "/en/privacy/"}
 OG_LOCALE = {"nl": "nl_NL", "pl": "pl_PL", "en": "en_GB"}
 
-LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#13233b"/>'
-        '<path d="M14 14v36" stroke="#f5f0e6" stroke-width="7"/><g fill="none" stroke="#e2571e" stroke-width="6">'
-        '<path d="M24 32a12 12 0 0 1 12-12"/><path d="M24 32a22 22 0 0 1 22-22"/></g>'
-        '<path d="M24 32l18 18" stroke="#f5f0e6" stroke-width="7"/></svg>')
+LOGO = (Path(__file__).resolve().parent / "logo-inline.svg").read_text().strip()
 
 T = {
 "nl": dict(
@@ -209,10 +206,12 @@ def head(l, title, desc, path, paths, extra=""):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}">
 {alts}<link rel="alternate" hreflang="x-default" href="{DOMAIN}{paths['nl']}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#13233b">
-<link rel="stylesheet" href="/styles.css?v=3">
+<meta name="theme-color" content="#10282D">
+<link rel="stylesheet" href="/styles.css?v=4">
 {extra}</head>
 <body>
 """
@@ -222,7 +221,7 @@ def header(l, t, home, nav_html, paths):
     return f"""<a class="skip" href="#main">{t['skip']}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="{home}" aria-label="Kornel IT – home">{LOGO}<span>Kornel<b>IT</b></span></a>
+    <a class="logo" href="{home}" aria-label="Kornel IT – home">{LOGO}</a>
     <nav class="nav" aria-label="{t['nav_label']}">
       {nav_html}
       {langs_switch(l, paths)}
@@ -320,7 +319,7 @@ def page(l):
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">{t['s3_no']}</span><h2>{t['s3_h']}</h2></div>
     <div class="about">
-      <div class="lead" style="color:var(--ink)">{about}</div>
+      <div class="lead" style="color:var(--c-text)">{about}</div>
       <dl class="spec">{spec}</dl>
     </div>
   </div>
