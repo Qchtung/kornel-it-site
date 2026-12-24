@@ -52,7 +52,7 @@ T = {
   s3_no="03 / Over mij", s3_h="Hoi, ik ben Kornel",
   about=["Ik werk dagelijks met netwerken en datacenter-infrastructuur. Met Kornel IT breng ik die kennis naar huishoudens en kleine bedrijven in mijn eigen regio.",
          "Geen verkooppraatjes en geen dozen vol apparatuur die je niet nodig hebt. Ik meet, leg in gewone taal uit wat er aan de hand is en kies wat bij jouw situatie past."],
-  spec=[("Vak","Netwerken, Wi-Fi, camera's en smart home"),("Talen","Nederlands, Pools, Engels"),("Werkgebied","Tilburg, Oisterwijk, Goirle, Waalwijk, Dongen"),("Bereikbaar","Elke dag 07:30–19:00"),("Reactie","Binnen 24 uur")],
+  spec=[("Vak","Netwerken, Wi-Fi, camera's en smart home"),("Talen","Nederlands, Pools, Engels"),("Werkgebied","Tilburg, Oisterwijk, Goirle, Waalwijk, Dongen"),("Afspraken","Za en zo 07:30–19:00"),("Reactie","Binnen 24 uur")],
   s4_no="04 / Vragen", s4_h="Veelgestelde vragen",
   faq=[("Mijn provider zegt dat de snelheid goed is. Waarom is mijn Wi-Fi dan traag?","De snelheid tot aan je router klopt vaak wel, maar daarna gaat het mis: muren, vloeren, storing van de buren of een router op de verkeerde plek. Met een Wi-Fi Check zie je precies waar het signaal wegvalt."),
        ("Moet ik nieuwe apparatuur kopen?","Niet altijd. Soms is een andere plek of instelling genoeg. Is er toch iets nieuws nodig, dan adviseer ik alleen wat je echt nodig hebt."),
@@ -60,10 +60,10 @@ T = {
        ("Waar mag ik een camera ophangen?","Richt een camera op je eigen huis of terrein, en liefst niet op de straat of de tuin van de buren. Laat bezoekers weten dat er een camera hangt en bewaar beelden niet langer dan nodig. Voor bedrijven met personeel gelden extra regels. Ik houd hier rekening mee bij de plek en de instellingen, maar jij blijft verantwoordelijk voor het gebruik."),
        ("Hoe werkt een abonnement?","Je netwerk heeft beheerbare apparatuur nodig, bijvoorbeeld UniFi. De start kost eenmalig €99 en is gratis als ik je netwerk heb aangelegd. Meldingen pak ik 's avonds en op zaterdag op. Het contract loopt 12 maanden en is daarna per maand opzegbaar."),
        ("Werk je ook voor bedrijven?","Ja, voor zzp'ers en kleine bedrijven tot ongeveer 20 medewerkers: kantoren, praktijken, winkels en horeca."),
-       ("Wanneer kun je langskomen?","Ik ben elke dag bereikbaar van 07:30 tot 19:00. Laat in het formulier weten wanneer het jou uitkomt.")],
+       ("Wanneer kun je langskomen?","Ik kom langs op zaterdag en zondag, tussen 07:30 en 19:00. Laat in het formulier weten welke dag en tijd jou uitkomen. Op berichten reageer ik binnen 24 uur, ook doordeweeks.")],
   s5_no="05 / Contact", s5_h="Vertel wat er speelt",
   s5_lead="Beschrijf kort je situatie. Je hoort binnen 24 uur van me.",
-  c_email="E-mail", c_phone="Telefoon", c_hours="Bereikbaar", c_hours_v="Elke dag 07:30–19:00", c_area="Werkgebied", c_area_v="Tilburg en omgeving",
+  c_email="E-mail", c_phone="Telefoon", c_hours="Afspraken", c_hours_v="Za en zo 07:30–19:00", c_area="Werkgebied", c_area_v="Tilburg en omgeving",
   f_name="Naam", f_email="E-mail", f_type="Waar gaat het om?", f_msg="Bericht",
   f_types=["Wi-Fi Check","IT-check voor bedrijven","Wi-Fi thuis","Internet aanleggen","Camera's","Smart home","Netwerk voor kantoor","Start voor je bedrijf","IT-abonnement","Iets anders"],
   f_ph="Bijv. op de bovenverdieping valt de Wi-Fi steeds weg…",
@@ -102,7 +102,7 @@ T = {
   s3_no="03 / O mnie", s3_h="Cześć, jestem Kornel",
   about=["Na co dzień pracuję przy sieciach i infrastrukturze data center. W Kornel IT przenoszę to doświadczenie do domów i małych firm w mojej okolicy.",
          "Bez sprzedażowej gadki i bez pudeł sprzętu, którego nie potrzebujesz. Mierzę, tłumaczę po ludzku, co się dzieje, i dobieram rozwiązanie do Twojej sytuacji."],
-  spec=[("Specjalność","Sieci, Wi-Fi, kamery i smart home"),("Języki","polski, niderlandzki, angielski"),("Obszar","Tilburg, Oisterwijk, Goirle, Waalwijk, Dongen"),("Dostępność","Codziennie 07:30–19:00"),("Odpowiedź","W ciągu 24 godzin")],
+  spec=[("Specjalność","Sieci, Wi-Fi, kamery i smart home"),("Języki","polski, niderlandzki, angielski"),("Obszar","Tilburg, Oisterwijk, Goirle, Waalwijk, Dongen"),("Wizyty","Sob. i niedz. 07:30–19:00"),("Odpowiedź","W ciągu 24 godzin")],
   s4_no="04 / Pytania", s4_h="Najczęstsze pytania",
   faq=[("Dostawca mówi, że prędkość jest dobra. Dlaczego Wi-Fi jest wolne?","Prędkość do routera często się zgadza, ale problem zaczyna się dalej: ściany, stropy, zakłócenia od sąsiadów albo router w złym miejscu. Wi-Fi Check pokazuje dokładnie, gdzie sygnał słabnie."),
        ("Czy muszę kupić nowy sprzęt?","Nie zawsze. Czasem wystarczy inne miejsce albo ustawienia. Jeśli coś nowego jest potrzebne, polecam tylko to, czego naprawdę potrzebujesz."),
@@ -110,10 +110,10 @@ T = {
        ("Gdzie mogę powiesić kamerę?","Kamera powinna obejmować Twój dom albo teren, a nie ulicę czy ogród sąsiadów. Poinformuj odwiedzających, że jest kamera, i nie przechowuj nagrań dłużej, niż to potrzebne. Firmy z pracownikami mają dodatkowe obowiązki. Uwzględniam to przy wyborze miejsca i ustawień, ale za korzystanie z kamer odpowiadasz Ty."),
        ("Jak działa abonament?","Sieć musi mieć sprzęt zarządzany, np. UniFi. Start kosztuje jednorazowo €99 i jest gratis, jeśli to ja instalowałem sieć. Alerty obsługuję wieczorami i w soboty. Umowa jest na 12 miesięcy, potem z miesięcznym wypowiedzeniem."),
        ("Czy pracujesz też dla firm?","Tak, dla samozatrudnionych i małych firm do ok. 20 osób: biura, gabinety, sklepy, gastronomia, firmy budowlane i transportowe."),
-       ("Kiedy możesz przyjechać?","Jestem dostępny codziennie od 07:30 do 19:00. Napisz w formularzu, jaki termin Ci pasuje.")],
+       ("Kiedy możesz przyjechać?","Przyjeżdżam w soboty i niedziele, między 07:30 a 19:00. Napisz w formularzu, jaki dzień i godzina Ci pasują. Na wiadomości odpowiadam w ciągu 24 godzin, także w tygodniu.")],
   s5_no="05 / Kontakt", s5_h="Napisz, co się dzieje",
   s5_lead="Opisz krótko sytuację. Odpowiem w ciągu 24 godzin.",
-  c_email="E-mail", c_phone="Telefon", c_hours="Dostępność", c_hours_v="Codziennie 07:30–19:00", c_area="Obszar", c_area_v="Tilburg i okolice",
+  c_email="E-mail", c_phone="Telefon", c_hours="Wizyty", c_hours_v="Sob. i niedz. 07:30–19:00", c_area="Obszar", c_area_v="Tilburg i okolice",
   f_name="Imię", f_email="E-mail", f_type="Czego dotyczy?", f_msg="Wiadomość",
   f_types=["Wi-Fi Check","IT-check dla firm","Wi-Fi w domu","Instalacja internetu","Kamery","Smart home","Sieć dla firmy","Start firmy","Abonament IT","Coś innego"],
   f_ph="Np. na piętrze Wi-Fi ciągle się rozłącza…",
@@ -152,7 +152,7 @@ T = {
   s3_no="03 / About", s3_h="Hi, I'm Kornel",
   about=["I work with networks and data center infrastructure every day. With Kornel IT I bring that experience to homes and small businesses in my own area.",
          "No sales talk and no boxes of equipment you don't need. I measure, explain the problem in plain language and choose what fits your situation."],
-  spec=[("Speciality","Networks, Wi-Fi, cameras and smart home"),("Languages","Dutch, Polish, English"),("Area","Tilburg, Oisterwijk, Goirle, Waalwijk, Dongen"),("Available","Daily 07:30–19:00"),("Reply","Within 24 hours")],
+  spec=[("Speciality","Networks, Wi-Fi, cameras and smart home"),("Languages","Dutch, Polish, English"),("Area","Tilburg, Oisterwijk, Goirle, Waalwijk, Dongen"),("Visits","Sat and Sun 07:30–19:00"),("Reply","Within 24 hours")],
   s4_no="04 / Questions", s4_h="Frequently asked questions",
   faq=[("My provider says my speed is fine. Why is my Wi-Fi slow?","The speed up to your router is often fine, but things go wrong after that: walls, floors, interference from neighbours or a router in the wrong place. A Wi-Fi Check shows exactly where the signal drops."),
        ("Do I need to buy new equipment?","Not always. Sometimes a different location or setting is enough. If something new is needed, I only recommend what you actually need."),
@@ -160,10 +160,10 @@ T = {
        ("Where can I put up a camera?","Point a camera at your own home or premises, and preferably not at the street or the neighbours' garden. Let visitors know there is a camera and don't keep footage longer than needed. Businesses with staff have extra obligations. I take this into account when choosing the spot and settings, but you remain responsible for how the cameras are used."),
        ("How does a subscription work?","Your network needs manageable equipment, for example UniFi. Onboarding is a one-off €99 and free if I installed your network. I handle alerts in the evenings and on Saturdays. The contract runs 12 months, then it can be cancelled monthly."),
        ("Do you work for businesses?","Yes, for freelancers and small businesses with up to about 20 people: offices, practices, shops and hospitality."),
-       ("When can you come by?","I'm available every day from 07:30 to 19:00. Let me know in the form what time suits you.")],
+       ("When can you come by?","I visit on Saturdays and Sundays, between 07:30 and 19:00. Let me know in the form which day and time suit you. I reply to messages within 24 hours, on weekdays too.")],
   s5_no="05 / Contact", s5_h="Tell me what's going on",
   s5_lead="Briefly describe your situation. You'll hear from me within 24 hours.",
-  c_email="Email", c_phone="Phone", c_hours="Available", c_hours_v="Daily 07:30–19:00", c_area="Area", c_area_v="Tilburg and surroundings",
+  c_email="Email", c_phone="Phone", c_hours="Visits", c_hours_v="Sat and Sun 07:30–19:00", c_area="Area", c_area_v="Tilburg and surroundings",
   f_name="Name", f_email="Email", f_type="What is it about?", f_msg="Message",
   f_types=["Wi-Fi Check","IT check for businesses","Home Wi-Fi","Internet installation","Cameras","Smart home","Office network","Business start-up","IT subscription","Something else"],
   f_ph="E.g. the Wi-Fi keeps dropping upstairs…",
@@ -247,7 +247,7 @@ def page(l):
 """
     if l == "nl":
         og += ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kornel IT",'
-               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","identifier":{{"@type":"PropertyValue","propertyID":"KvK","value":"{KVK}"}},"openingHours":"Mo-Su 07:30-19:00","sameAs":["{FACEBOOK}"],'
+               f'"url":"{DOMAIN}/","email":"{EMAIL}","telephone":"{PHONE_TEL}","image":"{DOMAIN}/og-image.png","identifier":{{"@type":"PropertyValue","propertyID":"KvK","value":"{KVK}"}},"openingHours":"Sa-Su 07:30-19:00","sameAs":["{FACEBOOK}"],'
                '"knowsLanguage":["nl","pl","en"],"areaServed":["Tilburg","Oisterwijk","Goirle","Waalwijk","Dongen"],'
                '"address":{"@type":"PostalAddress","addressLocality":"Tilburg","addressCountry":"NL"}}</script>\n')
     rows = []
