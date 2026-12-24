@@ -5,14 +5,16 @@ Hosting: Cloudflare Workers (static assets) albo Cloudflare Pages. Wszystkie pli
 
 ```
 tools/build.py          generator: WSZYSTKIE teksty (NL/PL/EN) są tutaj
+tools/logo-inline.svg   logo do nagłówka (kolory ze zmiennych CSS)
 public/
   index.html            NL (domyślny)      ← generowane
   pl/index.html         PL                  ← generowane
   en/index.html         EN                  ← generowane
   */privacy/index.html  privacy NL/PL/EN    ← generowane
-  fonts/                Bricolage Grotesque, Public Sans, IBM Plex Mono (OFL, hostowane lokalnie)
+  fonts/                Bricolage Grotesque, Public Sans (OFL, hostowane lokalnie)
   404.html
-  styles.css, main.js, favicon.svg, og-image.png
+  styles.css, main.js, og-image.png
+  favicon.ico, favicon.svg, apple-touch-icon.png
   robots.txt, sitemap.xml
 wrangler.jsonc          konfiguracja Workers (assets.directory = ./public)
 ```
@@ -47,16 +49,20 @@ python3 tools/build.py
 
 Skrypt nadpisuje HTML w `public/` (strony główne, privacy, sitemap). Wynik commitujesz; Cloudflare nie robi żadnego buildu.
 
-## Wygląd: paleta „Sygnał”
+## Wygląd: petrol i bursztyn
 
-| Token | Kolor | Użycie |
-|---|---|---|
-| `--ink` | `#13233b` granat | tekst, logo, ramki |
-| `--paper` | `#f5f0e6` papier | tło |
-| `--signal` | `#e2571e` pomarańcz sygnałowy | akcent, przyciski |
-| `--ok` | `#2f6b4f` zieleń | dobre wartości pomiaru |
+Kolory, fonty i rozmiary pisma są zmiennymi w `:root` w `public/styles.css` (osobny zestaw dla trybu ciemnego). Komponenty używają tylko zmiennych, bez kodów HEX.
 
-Fonty: Bricolage Grotesque (nagłówki), Public Sans (tekst), IBM Plex Mono (liczby, etykiety).
+| Zmienna | Użycie |
+|---|---|
+| `--c-bg`, `--c-bg-alt`, `--c-surface` | tło strony, tło pomocnicze, karty |
+| `--c-text`, `--c-text-muted`, `--c-border` | tekst, tekst drugorzędny, ramki i twardy cień |
+| `--c-primary` | petrol: kolor marki, wyróżnienia, linki, focus |
+| `--c-accent` | bursztyn: tylko `.btn-primary` |
+
+Fonty: Bricolage Grotesque 700 (nagłówki, ceny), Public Sans 400 i 600 (cała reszta).
+
+Logo w nagłówku: `tools/logo-inline.svg`, wklejane inline przez `tools/build.py`. Po zmianie stylów podnieś `styles.css?v=` w `tools/build.py` i `public/404.html`.
 
 ## Lokalny podgląd
 
